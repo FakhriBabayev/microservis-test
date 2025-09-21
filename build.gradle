@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'io.spring.dependency-management' version '1.1.6' apply false
+    id 'org.springframework.boot' version '3.3.3' apply false
+}
+
+allprojects {
+    group = 'com.unitech'
+    version = '0.0.1-SNAPSHOT'
+    repositories { mavenCentral() }
+}
+
+ext { springCloudVersion = "2023.0.3" }
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'io.spring.dependency-management'
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    }
+
+    dependencies {
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    }
+
+    dependencyManagement {
+        imports { mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}" }
+    }
+}
+
+task printHelp {
+    doLast {
+        println("\nHow to run:")
+        println("  - In IntelliJ: open the root build.gradle, then run each app's main class.")
+        println("  - Or with Gradle installed:")
+        println("      gradle :discovery-server:bootRun")
+        println("      gradle :ms-user:bootRun")
+        println("      gradle :api-gateway:bootRun")
+    }
+}

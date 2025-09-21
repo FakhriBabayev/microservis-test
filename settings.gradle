@@ -1,0 +1,2 @@
+rootProject.name = "MicroservisEurekaDemo"
+include("discovery-server", "api-gateway", "ms-user")
